@@ -49,4 +49,4 @@ author_profile: false
   </div>
 </div>
 
-<script src="{{ '/assets/js/knitting-playground.js' | relative_url }}?v=2" defer></script>
+<script src="{{ '/assets/js/knitting-playground.js' | relative_url }}?v=3" defer></script>
