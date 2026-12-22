@@ -1,4 +1,4 @@
-(() =&gt; {
+(() => {
   const sourceBox = document.getElementById("kp-source");
   if (!sourceBox) return;
 
@@ -19,7 +19,7 @@ END`;
   function refreshEditorDetails() {
     const count = Math.max(1, sourceBox.value.split("\n").length);
     gutter.innerHTML = `<div class="kp-gutter-inner">${Array.from(
-      { length: count }, (_, i) =&gt; `<div>${i + 1}</div>`
+      { length: count }, (_, i) => `<div>${i + 1}</div>`
     ).join("")}</div>`;
     lineCount.textContent = `${count} line${count === 1 ? "" : "s"}`;
     syncGutter();
@@ -44,14 +44,14 @@ END`;
       /^END$/i,
     ];
 
-    source.split(/\r?\n/).forEach((raw, index) =&gt; {
+    source.split(/\r?\n/).forEach((raw, index) => {
       const line = raw.trim();
       if (!line || line.startsWith(";") || line.startsWith("#")) return;
       if (sawEnd) {
         diagnostics.push({ line: index + 1, message: "No commands are allowed after END." });
         return;
       }
-      if (!rules.some((rule) =&gt; rule.test(line))) {
+      if (!rules.some((rule) => rule.test(line))) {
         diagnostics.push({ line: index + 1, message: "Unrecognized command or incorrect arguments." });
         return;
       }
@@ -69,33 +69,33 @@ END`;
       resultBox.innerHTML = `<div class="kp-result-title">Syntax looks good</div><div>Recognized ${result.validCount} command${result.validCount === 1 ? "" : "s"}. This checks only the simplified command format.</div>`;
       return;
     }
-    const items = result.diagnostics.map((item) =&gt; `<li>Line ${item.line}: ${item.message}</li>`).join("");
+    const items = result.diagnostics.map((item) => `<li>Line ${item.line}: ${item.message}</li>`).join("");
     resultBox.innerHTML = `<div class="kp-result-title">Found ${result.diagnostics.length} issue${result.diagnostics.length === 1 ? "" : "s"}</div><ul class="kp-errors">${items}</ul>`;
   }
 
-  document.getElementById("kp-check").addEventListener("click", () =&gt; showResult(validate(sourceBox.value)));
-  document.getElementById("kp-reset").addEventListener("click", () =&gt; {
+  document.getElementById("kp-check").addEventListener("click", () => showResult(validate(sourceBox.value)));
+  document.getElementById("kp-reset").addEventListener("click", () => {
     sourceBox.value = STARTER;
     resultBox.hidden = true;
     refreshEditorDetails();
     sourceBox.focus();
   });
-  document.getElementById("kp-download").addEventListener("click", () =&gt; {
+  document.getElementById("kp-download").addEventListener("click", () => {
     const file = new Blob([sourceBox.value], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
     link.href = url;
     link.download = "knitting-program.txt";
     link.click();
-    setTimeout(() =&gt; URL.revokeObjectURL(url), 0);
+    setTimeout(() => URL.revokeObjectURL(url), 0);
   });
 
-  sourceBox.addEventListener("input", () =&gt; {
+  sourceBox.addEventListener("input", () => {
     resultBox.hidden = true;
     refreshEditorDetails();
   });
   sourceBox.addEventListener("scroll", syncGutter);
-  sourceBox.addEventListener("keydown", (event) =&gt; {
+  sourceBox.addEventListener("keydown", (event) => {
     if (event.key !== "Tab") return;
     event.preventDefault();
     const start = sourceBox.selectionStart;
