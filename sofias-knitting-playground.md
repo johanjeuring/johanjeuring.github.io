@@ -6,7 +6,7 @@ classes: wide
 author_profile: false
 ---
 
-
+<link rel="stylesheet" href="{{ '/assets/css/knitting-playground.css' | relative_url }}">
 
 <div id="knitting-playground">
   <p class="kp-intro">Write a small educational knitting-machine program, check its syntax, and save it as a text file. This first version edits and validates text; it does not yet simulate machine behavior.</p>
@@ -48,3 +48,5 @@ author_profile: false
     </section>
   </div>
 </div>
+
+<script src="{{ '/assets/js/knitting-playground.js' | relative_url }}" defer></script>
