@@ -1,0 +1,154 @@
+#knitting-playground {
+  --kp-ink: #17212b;
+  --kp-muted: #52606d;
+  --kp-teal: #147d72;
+  color: var(--kp-ink);
+  margin: 1.5rem 0;
+}
+
+#knitting-playground *,
+#knitting-playground *::before,
+#knitting-playground *::after { box-sizing: border-box; }
+
+#knitting-playground .kp-intro {
+  color: var(--kp-muted);
+  line-height: 1.6;
+  max-width: 760px;
+}
+
+#knitting-playground .kp-notice {
+  background: #fff9e9;
+  border: 1px solid #f0d99b;
+  border-radius: 10px;
+  color: #685323;
+  font-size: .9rem;
+  line-height: 1.5;
+  margin: 1rem 0;
+  padding: 12px 14px;
+}
+
+#knitting-playground .kp-card {
+  background: #fff;
+  border: 1px solid #dfe5e9;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(25, 45, 58, .06);
+  overflow: hidden;
+}
+
+#knitting-playground .kp-toolbar {
+  align-items: center;
+  border-bottom: 1px solid #e7ecef;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+#knitting-playground .kp-file {
+  align-items: center;
+  color: #344450;
+  display: flex;
+  font-weight: 700;
+  gap: 9px;
+}
+
+#knitting-playground .kp-file-icon {
+  align-items: center;
+  background: #e5f5f2;
+  border-radius: 7px;
+  color: var(--kp-teal);
+  display: inline-flex;
+  height: 28px;
+  justify-content: center;
+  width: 32px;
+}
+
+#knitting-playground .kp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+#knitting-playground .kp-button {
+  background: #fff;
+  border: 1px solid #d6dfe3;
+  border-radius: 8px;
+  color: #35444f;
+  cursor: pointer;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  padding: 9px 12px;
+}
+
+#knitting-playground .kp-button:hover { background: #f4f7f8; border-color: #bac8ce; }
+#knitting-playground .kp-button:focus-visible { outline: 3px solid #7bcfc2; outline-offset: 2px; }
+#knitting-playground .kp-button.kp-primary { background: var(--kp-teal); border-color: var(--kp-teal); color: #fff; }
+#knitting-playground .kp-button.kp-primary:hover { background: #106c62; }
+
+#knitting-playground .kp-editor {
+  background: #101a24;
+  display: flex;
+  height: min(58vh, 560px);
+  min-height: 360px;
+  overflow: hidden;
+}
+
+#knitting-playground .kp-gutter {
+  border-right: 1px solid #253340;
+  color: #647584;
+  flex: 0 0 52px;
+  font: 13px/24px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow: hidden;
+  padding: 12px 10px 12px 0;
+  text-align: right;
+  user-select: none;
+}
+
+#knitting-playground .kp-gutter-inner { will-change: transform; }
+#knitting-playground .kp-gutter-inner div { height: 24px; }
+
+#knitting-playground #kp-source {
+  background: #101a24;
+  border: 0;
+  border-radius: 0;
+  color: #d6e1e8;
+  flex: 1 1 auto;
+  font: 13px/24px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  min-width: 0;
+  outline: 0;
+  overflow: auto;
+  padding: 12px 16px;
+  resize: none;
+  tab-size: 2;
+  white-space: pre;
+}
+
+#knitting-playground #kp-source:focus { box-shadow: inset 0 0 0 2px #27675f; }
+#knitting-playground #kp-source::selection { background: #27675f; color: #fff; }
+
+#knitting-playground .kp-footer {
+  align-items: center;
+  border-top: 1px solid #e7ecef;
+  color: #70808a;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: .78rem;
+  gap: 8px 18px;
+  justify-content: space-between;
+  padding: 10px 15px;
+}
+
+#knitting-playground .kp-result { border-top: 1px solid #e7ecef; font-size: .9rem; padding: 14px 16px; }
+#knitting-playground .kp-result.kp-ok { background: #f1faf5; color: #176b4a; }
+#knitting-playground .kp-result.kp-bad { background: #fff5f4; color: #9d3434; }
+#knitting-playground .kp-result-title { font-weight: 800; margin-bottom: 5px; }
+#knitting-playground .kp-errors { color: #713a38; line-height: 1.6; margin: 6px 0 0; padding-left: 20px; }
+#knitting-playground .kp-help-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
+#knitting-playground .kp-help-card { background: #fff; border: 1px solid #e0e6e9; border-radius: 12px; padding: 15px 16px; }
+#knitting-playground .kp-help-card h2 { font-size: 1rem; margin: 0 0 8px; }
+#knitting-playground .kp-help-card p { color: #5d6a73; font-size: .85rem; line-height: 1.6; margin: 0; }
+#knitting-playground code { background: #eff7f5; border-radius: 4px; color: #126f66; padding: 1px 4px; }
+
+@media (max-width: 600px) {
+  #knitting-playground .kp-editor { height: 55vh; min-height: 320px; }
+  #knitting-playground .kp-help-grid { grid-template-columns: 1fr; }
+  #knitting-playground .kp-toolbar { align-items: flex-start; flex-direction: column; }
+}
